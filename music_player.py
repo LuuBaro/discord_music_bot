@@ -189,9 +189,10 @@ class MusicPlayer:
                 logger.info("🎵 Bắt đầu phát: %s", next_track.get("title"))
                 logger.debug("URL stream: %s", next_track.get("url")[:100] if next_track.get("url") else "None")
                 
-               source = FFmpegOpusAudio(
-    next_track["url"],
-    **ffmpeg_kwargs,
+                source = FFmpegOpusAudio(
+                    next_track["url"],
+                    **ffmpeg_kwargs,
+                )
 )
                 logger.info("✅ FFmpeg source đã tạo thành công")
             except discord.ClientException as e:
