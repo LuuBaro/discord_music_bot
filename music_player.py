@@ -193,7 +193,7 @@ class MusicPlayer:
                     next_track["url"],
                     **ffmpeg_kwargs,
                 )
-)
+
                 logger.info("✅ FFmpeg source đã tạo thành công")
             except discord.ClientException as e:
                 logger.error("❌ Lỗi tạo FFmpeg source: %s", e)
