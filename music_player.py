@@ -8,7 +8,7 @@ from typing import Optional
 
 import discord
 import yt_dlp
-from discord import FFmpegPCMAudio
+from discord import FFmpegOpusAudio
 
 from config import FFMPEG_OPTIONS, FFMPEG_EXECUTABLE, YDL_OPTIONS
 
@@ -189,10 +189,10 @@ class MusicPlayer:
                 logger.info("🎵 Bắt đầu phát: %s", next_track.get("title"))
                 logger.debug("URL stream: %s", next_track.get("url")[:100] if next_track.get("url") else "None")
                 
-                source = FFmpegPCMAudio(
-                    next_track["url"],
-                    **ffmpeg_kwargs,
-                )
+               source = FFmpegOpusAudio(
+    next_track["url"],
+    **ffmpeg_kwargs,
+)
                 logger.info("✅ FFmpeg source đã tạo thành công")
             except discord.ClientException as e:
                 logger.error("❌ Lỗi tạo FFmpeg source: %s", e)
