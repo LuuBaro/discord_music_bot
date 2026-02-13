@@ -41,8 +41,8 @@ FFMPEG_EXECUTABLE = find_ffmpeg_executable()
 
 # Options for FFmpeg to handle streaming effectively
 FFMPEG_OPTIONS = {
-    'before_options': '-reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 5',
-    'options': '-vn'
+    "before_options": "-reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 5 -reconnect_at_eof 1",
+    "options": "-vn -sn -dn"
 }
 
 # Options for yt-dlp
